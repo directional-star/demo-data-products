@@ -1,0 +1,22 @@
+semantic_models:
+  - name: <semantic_model_name>
+    description: <consumer-facing purpose>
+    model: ref('<gold_model>')
+    defaults:
+      agg_time_dimension: <date_dimension>
+    entities:
+      - name: <entity>
+        type: primary
+    dimensions:
+      - name: <dimension>
+        type: categorical
+    measures:
+      - name: <measure>
+        agg: sum
+
+metrics:
+  - name: <metric_name>
+    type: simple
+    label: <metric label>
+    type_params:
+      measure: <measure>

@@ -1,0 +1,52 @@
+version: 2
+
+sources:
+  - name: raw_marketing
+    database: "${RAW_DATABASE}"
+    schema: "${RAW_SCHEMA}"
+    tables:
+      - name: crm_contacts
+        description: "Placeholder CRM contact source for the bronze layer."
+      - name: campaign_sends
+        description: "Placeholder campaign send source for the bronze layer."
+      - name: orders
+        description: "Placeholder order source for the bronze layer."
+
+models:
+  - name: brz_crm_contacts
+    description: "Bronze layer CRM contacts."
+    columns:
+      - name: contact_id
+        tests: [not_null]
+  - name: brz_campaign_sends
+    description: "Bronze layer campaign sends."
+    columns:
+      - name: send_id
+        tests: [not_null]
+  - name: brz_orders
+    description: "Bronze layer orders."
+    columns:
+      - name: order_id
+        tests: [not_null]
+  - name: slv_customer_identity
+    description: "Silver layer customer identity record."
+    columns:
+      - name: customer_id
+        tests: [not_null, unique]
+  - name: slv_campaign_engagement
+    description: "Silver layer campaign engagement fact."
+  - name: slv_order_summary
+    description: "Silver layer customer order summary."
+  - name: gld_customer_360
+    description: "Gold layer Marketing Customer 360 aggregate."
+    columns:
+      - name: customer_id
+        tests: [not_null, unique]
+      - name: marketing_opt_in
+        tests:
+          - accepted_values:
+              values: [true]
+      - name: lifecycle_segment
+        tests:
+          - accepted_values:
+              values: ['high_value', 'buyer', 'prospect']

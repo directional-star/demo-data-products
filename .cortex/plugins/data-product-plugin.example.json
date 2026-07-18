@@ -1,0 +1,27 @@
+{
+  "name": "data-product-plugin",
+  "description": "Example local-only bundle manifest for Snowflake CoCo data product skills, subagents, commands, and validation hooks.",
+  "version": "0.1.0",
+  "skills": [".cortex/skills/data-product/SKILL.md"],
+  "agents": [
+    ".cortex/agents/data-product-spec-reviewer.md",
+    ".cortex/agents/data-product-snowflake-architect.md",
+    ".cortex/agents/data-product-dbt-engineer.md",
+    ".cortex/agents/data-product-quality-observability.md",
+    ".cortex/agents/data-product-docs-media-producer.md",
+    ".cortex/agents/data-product-delivery-reviewer.md"
+  ],
+  "commands": [
+    ".cortex/commands/data-product.md",
+    ".cortex/commands/data-product-plan.md",
+    ".cortex/commands/data-product-validate.md"
+  ],
+  "hooks": ["validate-coco-extensibility", "validate-coco-skills", "validate-template-safety"],
+  "safety": {
+    "externalMutation": false,
+    "networkAccess": false,
+    "snowflakeExecution": "manual-only",
+    "githubExecution": "manual-only",
+    "dbtExecution": "manual-only"
+  }
+}

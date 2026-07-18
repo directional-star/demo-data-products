@@ -1,0 +1,60 @@
+{
+  "skills": {
+    "paths": [
+      ".cortex/skills"
+    ],
+    "defaultParent": "data-product"
+  },
+  "agents": {
+    "enabled": [
+      "data-product-spec-reviewer",
+      "data-product-snowflake-architect",
+      "data-product-dbt-engineer",
+      "data-product-quality-observability",
+      "data-product-docs-media-producer",
+      "data-product-delivery-reviewer",
+      "data-product-architect",
+      "data-quality-engineer"
+    ],
+    "aliasNote": "data-product-architect and data-quality-engineer are compatibility aliases; prefer the data-product-* specialist agents for new workflows."
+  },
+  "hooks": {
+    "preValidate": [
+      {
+        "name": "validate-coco-extensibility-local",
+        "command": "python scripts/data-product-skills/validate-coco-extensibility.py",
+        "localOnly": true,
+        "required": false
+      },
+      {
+        "name": "validate-coco-skills-local",
+        "command": "python scripts/data-product-skills/validate-coco-skills.py",
+        "localOnly": true,
+        "required": false
+      }
+    ],
+    "preDelivery": [
+      {
+        "name": "validate-template-safety-local",
+        "command": "python scripts/data-product-skills/validate-template-safety.py",
+        "localOnly": true,
+        "required": false
+      },
+      {
+        "name": "render-example-check-local",
+        "command": "python scripts/data-product-skills/render-example-artifacts.py --example examples/marketing-customer-360 --check",
+        "localOnly": true,
+        "required": false
+      }
+    ]
+  },
+  "plugins": [
+    ".cortex/plugins/data-product-plugin.example.json"
+  ],
+  "safety": {
+    "networkCommands": "disallowed",
+    "liveSnowflakeExecution": "manual-template-only",
+    "liveDbtExecution": "manual-template-only",
+    "liveGitHubExecution": "manual-template-only"
+  }
+}
