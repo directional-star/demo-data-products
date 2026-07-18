@@ -1,0 +1,20 @@
+-- template: Snowflake Customer 360 objects
+-- medallion: bronze, silver, gold
+-- Replace placeholders before use. Do not commit rendered files with secrets.
+
+create database if not exists ${DATABASE_NAME};
+create schema if not exists ${DATABASE_NAME}.${BRONZE_SCHEMA};
+create schema if not exists ${DATABASE_NAME}.${SILVER_SCHEMA};
+create schema if not exists ${DATABASE_NAME}.${GOLD_SCHEMA};
+
+create warehouse if not exists ${WAREHOUSE_NAME}
+  warehouse_size = '${WAREHOUSE_SIZE}'
+  auto_suspend = 60
+  auto_resume = true
+  initially_suspended = true;
+
+create role if not exists ${DATA_PRODUCT_ROLE};
+grant usage on database ${DATABASE_NAME} to role ${DATA_PRODUCT_ROLE};
+grant usage on schema ${DATABASE_NAME}.${GOLD_SCHEMA} to role ${DATA_PRODUCT_ROLE};
+grant select on all tables in schema ${DATABASE_NAME}.${GOLD_SCHEMA} to role ${DATA_PRODUCT_ROLE};
+grant select on future tables in schema ${DATABASE_NAME}.${GOLD_SCHEMA} to role ${DATA_PRODUCT_ROLE};

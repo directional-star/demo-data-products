@@ -1,0 +1,27 @@
+# template: Observability checks for Marketing Customer 360
+# medallion: bronze, silver, gold
+checks:
+  - name: bronze_source_freshness
+    layer: bronze
+    target: ${DATABASE_NAME}.${BRONZE_SCHEMA}.CRM_CONTACTS
+    type: freshness
+    max_age_hours: ${BRONZE_MAX_AGE_HOURS}
+  - name: slv_customer_identity_not_empty
+    layer: silver
+    target: ${DATABASE_NAME}.${SILVER_SCHEMA}.SLV_CUSTOMER_IDENTITY
+    type: row_count_min
+    min_rows: ${SILVER_MIN_ROWS}
+  - name: gold_customer_360_consent_coverage
+    layer: gold
+    target: ${DATABASE_NAME}.${GOLD_SCHEMA}.GLD_CUSTOMER_360
+    type: expression
+    expression: "marketing_opt_in = true"
+  - name: gold_customer_360_identifier_null_rate
+    layer: gold
+    target: ${DATABASE_NAME}.${GOLD_SCHEMA}.GLD_CUSTOMER_360
+    type: null_rate_max
+    column: CUSTOMER_ID
+    max_null_rate: 0
+alerts:
+  recipients:
+    - ${ALERT_RECIPIENT_PLACEHOLDER}

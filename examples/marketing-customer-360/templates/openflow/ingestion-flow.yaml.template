@@ -1,0 +1,29 @@
+# template: Openflow ingestion flow
+# medallion: bronze
+# Placeholder-only example; values must be replaced in a controlled environment.
+flow:
+  name: ${OPENFLOW_FLOW_NAME}
+  description: Load consented marketing source data into bronze tables.
+  schedule: ${OPENFLOW_SCHEDULE_CRON}
+  destination:
+    database: ${DATABASE_NAME}
+    schema: ${BRONZE_SCHEMA}
+  sources:
+    - name: crm_contacts
+      connector: ${CRM_CONNECTOR_NAME}
+      target_table: CRM_CONTACTS
+      mode: incremental
+      cursor: updated_at
+    - name: campaign_sends
+      connector: ${CAMPAIGN_CONNECTOR_NAME}
+      target_table: CAMPAIGN_SENDS
+      mode: incremental
+      cursor: sent_at
+    - name: orders
+      connector: ${ORDERS_CONNECTOR_NAME}
+      target_table: ORDERS
+      mode: incremental
+      cursor: ordered_at
+  safety:
+    secrets_source: environment_or_secret_manager
+    network_access: configured_outside_this_template

@@ -1,0 +1,13 @@
+-- template: Customer 360 refresh task
+-- medallion: silver, gold
+-- Placeholder-only task definition.
+
+create task if not exists ${DATABASE_NAME}.${GOLD_SCHEMA}.${TASK_NAME}
+  warehouse = ${WAREHOUSE_NAME}
+  schedule = '${TASK_SCHEDULE}'
+  comment = 'Refresh Marketing Customer 360 example models after source ingestion.'
+as
+  call ${DATABASE_NAME}.${GOLD_SCHEMA}.${REFRESH_PROCEDURE_NAME}();
+
+-- Optional placeholder dependency:
+-- alter task ${DATABASE_NAME}.${GOLD_SCHEMA}.${TASK_NAME} add after ${UPSTREAM_TASK_NAME};

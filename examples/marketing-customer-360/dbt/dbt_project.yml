@@ -1,0 +1,25 @@
+name: marketing_customer_360_example
+version: '1.0.0'
+config-version: 2
+
+profile: marketing_customer_360_example
+
+model-paths:
+  - models
+
+target-path: target
+clean-targets:
+  - target
+  - dbt_packages
+
+models:
+  marketing_customer_360_example:
+    bronze:
+      +materialized: view
+      +tags: ['medallion:bronze', 'data_product:marketing_customer_360']
+    silver:
+      +materialized: table
+      +tags: ['medallion:silver', 'data_product:marketing_customer_360']
+    gold:
+      +materialized: table
+      +tags: ['medallion:gold', 'data_product:marketing_customer_360']

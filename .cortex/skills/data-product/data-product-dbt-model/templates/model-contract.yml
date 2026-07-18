@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: <model_name>
+    description: <business purpose and grain>
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: <primary_key>
+        data_type: varchar
+        description: Stable unique identifier.
+        tests:
+          - not_null
+          - unique

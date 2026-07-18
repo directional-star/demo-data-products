@@ -1,0 +1,29 @@
+# template: Semantic model for Marketing Customer 360
+# medallion: gold
+semantic_model:
+  name: ${SEMANTIC_MODEL_NAME}
+  description: Activation-safe Marketing Customer 360 semantic layer.
+  physical_table:
+    database: ${DATABASE_NAME}
+    schema: ${GOLD_SCHEMA}
+    table: GLD_CUSTOMER_360
+  dimensions:
+    - name: lifecycle_segment
+      expr: lifecycle_segment
+      type: categorical
+    - name: country_code
+      expr: country_code
+      type: categorical
+  measures:
+    - name: customers
+      expr: customer_id
+      agg: count_distinct
+    - name: lifetime_value_amount
+      expr: lifetime_value_amount
+      agg: sum
+    - name: completed_order_count
+      expr: completed_order_count
+      agg: sum
+  filters:
+    - name: activation_eligible
+      expr: marketing_opt_in = true
